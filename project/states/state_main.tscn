@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmiuvqw00m57i"]
 
 [ext_resource type="Script" uid="uid://b5reclqd0b1rx" path="res://states/state_main.gd" id="1_xn747"]
-[ext_resource type="Texture2D" uid="uid://4hegly4se52r" path="res://art/ai/grok/t_bg_1.jpg" id="2_f1klq"]
+[ext_resource type="Texture2D" uid="uid://cqelje7nqo7a3" path="res://art/ai/grok/image (7).jpg" id="2_0cxli"]
 [ext_resource type="FontFile" uid="uid://d26tkhlr5xmq" path="res://fonts/courier_prime_sans/Courier Prime Sans.ttf" id="3_n1erg"]
 [ext_resource type="PackedScene" uid="uid://h41mkq2khf18" path="res://ui/w_button.tscn" id="4_0cxli"]
 [ext_resource type="PackedScene" uid="uid://cysnga8wcpxre" path="res://ui/w_mission_popup.tscn" id="4_uoll7"]
@@ -348,7 +348,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_f1klq")
+texture = ExtResource("2_0cxli")
 expand_mode = 1
 stretch_mode = 6
 metadata/_edit_lock_ = true
@@ -549,7 +549,7 @@ uppercase = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
 theme_override_fonts/font = ExtResource("3_n1erg")
-text = "Planet : Ercaris"
+text = "Planet : Vraks"
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
@@ -586,7 +586,7 @@ visible_ratio = 0.0
 layout_mode = 2
 theme_override_colors/font_color = Color(1.8247963, 0.5775381, 0.5775381, 1)
 theme_override_fonts/font = ExtResource("3_n1erg")
-text = "Chaos invasion"
+text = "Chaos incursion"
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0

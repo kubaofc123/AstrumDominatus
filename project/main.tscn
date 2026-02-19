@@ -81,7 +81,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 0.13333334)
 theme_override_fonts/font = ExtResource("3_h2yge")
 theme_override_font_sizes/font_size = 12
 text = "Version
-{apptype}-{version}-{commit}"
+{apptype}-{version}-krieg-{commit}"
 horizontal_alignment = 2
 uppercase = true
 script = SubResource("GDScript_h2yge")
