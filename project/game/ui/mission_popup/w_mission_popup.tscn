@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cysnga8wcpxre"]
 
-[ext_resource type="FontFile" uid="uid://d26tkhlr5xmq" path="res://fonts/courier_prime_sans/Courier Prime Sans.ttf" id="1_i56h5"]
-[ext_resource type="Script" uid="uid://cj6dekjkw08yl" path="res://ui/w_mission_popup.gd" id="1_nvx6d"]
-[ext_resource type="FontFile" uid="uid://s5cki55srkr5" path="res://fonts/courier_prime_sans/Courier Prime Sans Bold.ttf" id="2_nvx6d"]
+[ext_resource type="FontFile" uid="uid://d26tkhlr5xmq" path="res://game/fonts/courier_prime_sans/Courier Prime Sans.ttf" id="1_i56h5"]
+[ext_resource type="Script" uid="uid://cj6dekjkw08yl" path="res://game/ui/mission_popup/w_mission_popup.gd" id="1_nvx6d"]
+[ext_resource type="FontFile" uid="uid://s5cki55srkr5" path="res://game/fonts/courier_prime_sans/Courier Prime Sans Bold.ttf" id="2_nvx6d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0cxli"]
 bg_color = Color(0.0911215, 0.09112144, 0.09112144, 1)

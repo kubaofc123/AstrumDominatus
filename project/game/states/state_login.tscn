@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5uk4kwk32em6"]
 
-[ext_resource type="Script" uid="uid://rhjwqwcwcpco" path="res://states/state_login.gd" id="1_ojvq5"]
+[ext_resource type="Script" uid="uid://rhjwqwcwcpco" path="res://game/states/state_login.gd" id="1_ojvq5"]
 [ext_resource type="Texture2D" uid="uid://4hegly4se52r" path="res://art/ai/grok/t_bg_1.jpg" id="2_r8awg"]
 
 [node name="StateLogin" type="Node" unique_id=568349491]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://s0jlxq6j4xo6"]
 
-[ext_resource type="Script" uid="uid://clduq8yuap3sl" path="res://states/state_init.gd" id="1_0ncd7"]
+[ext_resource type="Script" uid="uid://clduq8yuap3sl" path="res://game/states/state_init.gd" id="1_0ncd7"]
 [ext_resource type="Texture2D" uid="uid://4hegly4se52r" path="res://art/ai/grok/t_bg_1.jpg" id="2_617bg"]
 [ext_resource type="Texture2D" uid="uid://bwav2oqom31n0" path="res://art/t_text_1.png" id="3_5471q"]
 

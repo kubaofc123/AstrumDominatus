@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://h41mkq2khf18"]
 
-[ext_resource type="Script" uid="uid://dfrprpxf5883h" path="res://ui/w_button.gd" id="1_0mto0"]
-[ext_resource type="FontFile" uid="uid://s5cki55srkr5" path="res://fonts/courier_prime_sans/Courier Prime Sans Bold.ttf" id="1_y3o25"]
+[ext_resource type="Script" uid="uid://dfrprpxf5883h" path="res://game/ui/w_button.gd" id="1_0mto0"]
+[ext_resource type="FontFile" uid="uid://s5cki55srkr5" path="res://game/fonts/courier_prime_sans/Courier Prime Sans Bold.ttf" id="1_y3o25"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0cxli"]
 bg_color = Color(0.5775381, 1.8247963, 0.5775381, 0)

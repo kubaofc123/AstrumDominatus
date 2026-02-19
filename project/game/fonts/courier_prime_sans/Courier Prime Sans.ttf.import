@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://d26tkhlr5xmq"
-path="res://.godot/imported/Courier Prime Sans.ttf-dfed8e127b55c8794d06895ea3a4f812.fontdata"
+path="res://.godot/imported/Courier Prime Sans.ttf-8e685893f9c64fb42fba099fde970b3e.fontdata"
 
 [deps]
 
-source_file="res://fonts/courier_prime_sans/Courier Prime Sans.ttf"
-dest_files=["res://.godot/imported/Courier Prime Sans.ttf-dfed8e127b55c8794d06895ea3a4f812.fontdata"]
+source_file="res://game/fonts/courier_prime_sans/Courier Prime Sans.ttf"
+dest_files=["res://.godot/imported/Courier Prime Sans.ttf-8e685893f9c64fb42fba099fde970b3e.fontdata"]
 
 [params]
 

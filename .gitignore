@@ -3,6 +3,7 @@
 
 # Build
 build/
+build_archive/
 
 # Engine
 engine/local_data/
@@ -29,3 +30,5 @@ project/metadata/
 .*/
 !.vscode
 .vscode/settings.json
+
+todo.txt

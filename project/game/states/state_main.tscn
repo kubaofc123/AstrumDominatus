@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cmiuvqw00m57i"]
+
+[ext_resource type="Script" uid="uid://b5reclqd0b1rx" path="res://game/states/state_main.gd" id="1_xn747"]
+[ext_resource type="PackedScene" uid="uid://daa2evuwcrapc" path="res://game/view_modes/planet_view.tscn" id="2_mf0fd"]
+[ext_resource type="Script" uid="uid://kmhyelk6gnxn" path="res://third_party/directory_watcher/directory_watcher.gd" id="6_0cxli"]
+
+[node name="StateMain" type="Node" unique_id=554935585 node_paths=PackedStringArray("directory_watcher", "mission_popup_container", "anim_player_save", "anim_player_save_info", "anim_player_status", "file_dialog", "save_file_read_timer", "button_load_save_file", "button_update_status", "label_connection_status", "label_save_file_status_value", "label_save_file_name_value", "label_save_info", "label_faction_control_percent", "progress_bar", "status_refresh_timer")]
+script = ExtResource("1_xn747")
+color_standard = Color(0.5775381, 1.8247963, 0.5775381, 1)
+color_bad = Color(1.8247963, 0.5775381, 0.5775381, 1)
+directory_scan_time = null
+mission_popup_widget_class_uid = &"uid://cysnga8wcpxre"
+directory_watcher = NodePath("DirectoryWatcher")
+mission_popup_container = NodePath("")
+anim_player_save = NodePath("")
+anim_player_save_info = NodePath("")
+anim_player_status = NodePath("")
+file_dialog = NodePath("")
+save_file_read_timer = NodePath("SaveFileReadTimer")
+button_load_save_file = NodePath("")
+button_update_status = NodePath("")
+label_connection_status = NodePath("")
+label_save_file_status_value = NodePath("")
+label_save_file_name_value = NodePath("")
+label_save_info = NodePath("")
+label_faction_control_percent = NodePath("")
+progress_bar = NodePath("")
+status_refresh_timer = NodePath("StatusRefreshTimer")
+
+[node name="PlanetView" parent="." unique_id=696347637 instance=ExtResource("2_mf0fd")]
+
+[node name="DirectoryWatcher" type="Node" parent="." unique_id=1976116838]
+script = ExtResource("6_0cxli")
+metadata/_custom_type_script = "uid://kmhyelk6gnxn"
+
+[node name="SaveFileReadTimer" type="Timer" parent="." unique_id=1137465776]
+wait_time = 2.0
+one_shot = true
+
+[node name="StatusRefreshTimer" type="Timer" parent="." unique_id=677951349]
+wait_time = 10.0
+autostart = true

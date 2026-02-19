@@ -1,13 +1,11 @@
-[gd_scene format=3 uid="uid://cmiuvqw00m57i"]
+[gd_scene format=3 uid="uid://ddf5ip4jyy82b"]
 
-[ext_resource type="Script" uid="uid://b5reclqd0b1rx" path="res://states/state_main.gd" id="1_xn747"]
-[ext_resource type="Texture2D" uid="uid://4hegly4se52r" path="res://art/ai/grok/t_bg_1.jpg" id="2_f1klq"]
-[ext_resource type="FontFile" uid="uid://d26tkhlr5xmq" path="res://fonts/courier_prime_sans/Courier Prime Sans.ttf" id="3_n1erg"]
-[ext_resource type="PackedScene" uid="uid://h41mkq2khf18" path="res://ui/w_button.tscn" id="4_0cxli"]
-[ext_resource type="PackedScene" uid="uid://cysnga8wcpxre" path="res://ui/w_mission_popup.tscn" id="4_uoll7"]
-[ext_resource type="Script" uid="uid://kmhyelk6gnxn" path="res://third_party/directory_watcher/directory_watcher.gd" id="6_0cxli"]
+[ext_resource type="Script" uid="uid://clwkk6alw1ncm" path="res://game/ui/planet_view/planet_gui.gd" id="1_4hhko"]
+[ext_resource type="FontFile" uid="uid://d26tkhlr5xmq" path="res://game/fonts/courier_prime_sans/Courier Prime Sans.ttf" id="2_4hhko"]
+[ext_resource type="PackedScene" uid="uid://h41mkq2khf18" path="res://game/ui/w_button.tscn" id="3_y6oap"]
+[ext_resource type="PackedScene" uid="uid://cysnga8wcpxre" path="res://game/ui/mission_popup/w_mission_popup.tscn" id="4_i1u8f"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pgn8p"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xnsky"]
 bg_color = Color(0.14, 0.14, 0.14, 0)
 border_width_left = 2
 border_width_top = 2
@@ -19,10 +17,10 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uoll7"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_26nsk"]
 bg_color = Color(1.6110246, 0, 0, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n1erg"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjntn"]
 bg_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
 corner_radius_top_left = 1
 corner_radius_top_right = 1
@@ -106,7 +104,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("UI/HBoxContainer/Control/VBoxContainer2/Label_ConnectionEstablished:visible_ratio")
+tracks/6/path = NodePath("UI/HBoxContainer/Control/VBoxContainer2/Label_ConnectionStatus:visible_ratio")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -269,7 +267,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("UI/HBoxContainer/Control/VBoxContainer2/Label_ConnectionEstablished:visible_ratio")
+tracks/3/path = NodePath("UI/HBoxContainer/Control/VBoxContainer2/Label_ConnectionStatus:visible_ratio")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -291,7 +289,7 @@ tracks/4/keys = {
 "values": [0.0, 0.0, 0.6199999, 0.62, 1.0]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_uoll7"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tm0hg"]
 _data = {
 &"RESET": SubResource("Animation_uoll7"),
 &"a_save_file_status": SubResource("Animation_pgn8p"),
@@ -300,29 +298,34 @@ _data = {
 &"a_status": SubResource("Animation_n1erg")
 }
 
-[node name="StateMain" type="Node" unique_id=554935585 node_paths=PackedStringArray("directory_watcher", "mission_popup_container", "anim_player_save", "anim_player_save_info", "anim_player_status", "file_dialog", "save_file_read_timer", "button_load_save_file", "button_update_status", "label_save_file_status_value", "label_save_file_name_value", "label_save_info", "label_faction_control_percent", "progress_bar", "status_refresh_timer")]
-script = ExtResource("1_xn747")
+[node name="PlanetGui" type="Control" unique_id=1959532589 node_paths=PackedStringArray("mission_popup_container", "anim_player_save", "anim_player_save_info", "anim_player_status", "file_dialog", "button_load_save_file", "button_update_status", "label_connection_status", "label_save_file_status_value", "label_save_file_name_value", "label_save_info", "label_faction_control_percent", "progress_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_4hhko")
 color_standard = Color(0.5775381, 1.8247963, 0.5775381, 1)
 color_bad = Color(1.8247963, 0.5775381, 0.5775381, 1)
-directory_watcher = NodePath("DirectoryWatcher")
-mission_popup_container = NodePath("UI/HBoxContainer/Control3/ScrollContainer/MissionPopupContainer")
 mission_popup_widget_class_uid = &"uid://cysnga8wcpxre"
+mission_popup_container = NodePath("UI/HBoxContainer/Control3/ScrollContainer/MissionPopupContainer")
 anim_player_save = NodePath("AnimationPlayer_Save")
 anim_player_save_info = NodePath("AnimationPlayer_SaveInfo")
 anim_player_status = NodePath("AnimationPlayer_Status")
 file_dialog = NodePath("FileDialog")
-save_file_read_timer = NodePath("SaveFileReadTimer")
 button_load_save_file = NodePath("UI/HBoxContainer/Control/VBoxContainer/Button_LoadSaveFile")
 button_update_status = NodePath("UI/HBoxContainer/Control/VBoxContainer2/Button_UpdateStatus")
+label_connection_status = NodePath("UI/HBoxContainer/Control/VBoxContainer2/Label_ConnectionStatus")
 label_save_file_status_value = NodePath("UI/HBoxContainer/Control/VBoxContainer/HBoxContainer2/Label_SaveFileStatusValue")
 label_save_file_name_value = NodePath("UI/HBoxContainer/Control/VBoxContainer/HBoxContainer3/Label_SaveFileNameValue")
 label_save_info = NodePath("UI/HBoxContainer/Control/VBoxContainer/Label_SaveInfo")
 label_faction_control_percent = NodePath("UI/HBoxContainer/Control/VBoxContainer2/Label_FactionControlPercent")
 progress_bar = NodePath("UI/PlanetaryProgressBar/ProgressBar")
-status_refresh_timer = NodePath("StatusRefreshTimer")
 
-[node name="UI" type="Control" parent="." unique_id=990655885]
-layout_mode = 3
+[node name="UI" type="Control" parent="." unique_id=653775613]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -331,29 +334,7 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_lock_ = true
 
-[node name="ColorBG" type="ColorRect" parent="UI" unique_id=765304803]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-metadata/_edit_lock_ = true
-
-[node name="TextureRect_Planet" type="TextureRect" parent="UI" unique_id=448276384]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_f1klq")
-expand_mode = 1
-stretch_mode = 6
-metadata/_edit_lock_ = true
-
-[node name="PlanetaryProgressBar" type="Control" parent="UI" unique_id=994139749]
+[node name="PlanetaryProgressBar" type="Control" parent="UI" unique_id=1763857594]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -365,16 +346,16 @@ offset_bottom = 146.0
 grow_horizontal = 2
 metadata/_edit_group_ = true
 
-[node name="Panel" type="Panel" parent="UI/PlanetaryProgressBar" unique_id=221100560]
+[node name="Panel" type="Panel" parent="UI/PlanetaryProgressBar" unique_id=1150516231]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_pgn8p")
+theme_override_styles/panel = SubResource("StyleBoxFlat_xnsky")
 
-[node name="ProgressBar" type="ProgressBar" parent="UI/PlanetaryProgressBar" unique_id=806122571]
+[node name="ProgressBar" type="ProgressBar" parent="UI/PlanetaryProgressBar" unique_id=1354462605]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -385,11 +366,11 @@ offset_right = -6.0
 offset_bottom = -6.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_uoll7")
-theme_override_styles/fill = SubResource("StyleBoxFlat_n1erg")
+theme_override_styles/background = SubResource("StyleBoxFlat_26nsk")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rjntn")
 show_percentage = false
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=828618662]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=661311266]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -402,12 +383,12 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_lock_ = true
 
-[node name="Control" type="Control" parent="UI/HBoxContainer" unique_id=1405995465]
+[node name="Control" type="Control" parent="UI/HBoxContainer" unique_id=2054538891]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer/Control" unique_id=1462160752]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HBoxContainer/Control" unique_id=890478473]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -416,98 +397,98 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=414477094]
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=1205771760]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="Label_SaveFileStatus" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer/HBoxContainer2" unique_id=144058353]
+[node name="Label_SaveFileStatus" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer/HBoxContainer2" unique_id=131101047]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Save file status: "
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_SaveFileStatusValue" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer/HBoxContainer2" unique_id=1473291135]
+[node name="Label_SaveFileStatusValue" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer/HBoxContainer2" unique_id=926050614]
 layout_mode = 2
 theme_override_colors/font_color = Color(1.8247963, 0.5775381, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Not Loaded"
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=1699682795]
+[node name="HBoxContainer3" type="HBoxContainer" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=1247318269]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="Label_SaveFileName" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer/HBoxContainer3" unique_id=1752170999]
+[node name="Label_SaveFileName" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer/HBoxContainer3" unique_id=1797146870]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Save file: "
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_SaveFileNameValue" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer/HBoxContainer3" unique_id=115222919]
+[node name="Label_SaveFileNameValue" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer/HBoxContainer3" unique_id=1234943341]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Button_LoadSaveFile" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=212292305 instance=ExtResource("4_0cxli")]
+[node name="Button_LoadSaveFile" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=212292305 instance=ExtResource("3_y6oap")]
 custom_minimum_size = Vector2(147.54, 26.72)
 layout_mode = 2
 size_flags_horizontal = 0
 _text = "LOAD SAVE FILE"
 
-[node name="Label_Empty" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=43360541]
+[node name="Label_Empty" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=325634920]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Save file status: "
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_Empty2" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=933098175]
+[node name="Label_Empty2" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=1037679734]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Save file status: "
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_Empty3" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=1027138897]
+[node name="Label_Empty3" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=192084579]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Save file status: "
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_Empty4" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=2075278462]
+[node name="Label_Empty4" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=739826675]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Save file status: "
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_SaveInfo" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=399265442]
+[node name="Label_SaveInfo" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer" unique_id=904176515]
 custom_minimum_size = Vector2(1, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Army: Imperial Guard
 Operation Days: 12
 Difficulty: Easy
@@ -519,7 +500,7 @@ uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="UI/HBoxContainer/Control" unique_id=1194685828]
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI/HBoxContainer/Control" unique_id=1327015860]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -530,85 +511,84 @@ mouse_filter = 2
 alignment = 2
 metadata/_edit_lock_ = true
 
-[node name="Label_ConnectionEstablished" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=1824372220]
+[node name="Label_ConnectionStatus" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=905787205]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
-text = "Connection established"
+theme_override_fonts/font = ExtResource("2_4hhko")
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_Empty3" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=1737359786]
+[node name="Label_Empty3" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=729316885]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 uppercase = true
 
-[node name="Label_PlanetName" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=1821289480]
+[node name="Label_PlanetName" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=1032777144]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Planet : Ercaris"
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_FactionControlPercent" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=1903236650]
+[node name="Label_FactionControlPercent" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=557209212]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Imperial Control at 70%"
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_Empty2" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=2000752016]
+[node name="Label_Empty2" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=673769594]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 uppercase = true
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=847644668]
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=31858946]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Label_PlanetStatus" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2/HBoxContainer2" unique_id=255467107]
+[node name="Label_PlanetStatus" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2/HBoxContainer2" unique_id=1211784384]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5775381, 1.8247963, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Status : "
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Label_PlanetStatusValue" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2/HBoxContainer2" unique_id=1702142717]
+[node name="Label_PlanetStatusValue" type="Label" parent="UI/HBoxContainer/Control/VBoxContainer2/HBoxContainer2" unique_id=1894552132]
 layout_mode = 2
 theme_override_colors/font_color = Color(1.8247963, 0.5775381, 0.5775381, 1)
-theme_override_fonts/font = ExtResource("3_n1erg")
+theme_override_fonts/font = ExtResource("2_4hhko")
 text = "Chaos invasion"
 uppercase = true
 visible_characters = 0
 visible_ratio = 0.0
 
-[node name="Button_UpdateStatus" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=1087888654 instance=ExtResource("4_0cxli")]
+[node name="Button_UpdateStatus" parent="UI/HBoxContainer/Control/VBoxContainer2" unique_id=486547127 instance=ExtResource("3_y6oap")]
 custom_minimum_size = Vector2(147.54, 26.72)
 layout_mode = 2
 size_flags_horizontal = 0
 _text = "Update Status"
 
-[node name="Control2" type="Control" parent="UI/HBoxContainer" unique_id=1034915084]
+[node name="Control2" type="Control" parent="UI/HBoxContainer" unique_id=536863509]
 layout_mode = 2
 size_flags_horizontal = 3
 metadata/_edit_lock_ = true
 
-[node name="Control3" type="Control" parent="UI/HBoxContainer" unique_id=711941719]
+[node name="Control3" type="Control" parent="UI/HBoxContainer" unique_id=1204928216]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.5
 metadata/_edit_lock_ = true
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UI/HBoxContainer/Control3" unique_id=1465620271]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/HBoxContainer/Control3" unique_id=657835034]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -618,26 +598,26 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
 
-[node name="MissionPopupContainer" type="VBoxContainer" parent="UI/HBoxContainer/Control3/ScrollContainer" unique_id=725274291]
+[node name="MissionPopupContainer" type="VBoxContainer" parent="UI/HBoxContainer/Control3/ScrollContainer" unique_id=456136434]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="MissionPopup" parent="UI/HBoxContainer/Control3/ScrollContainer/MissionPopupContainer" unique_id=1105889443 instance=ExtResource("4_uoll7")]
+[node name="MissionPopup" parent="UI/HBoxContainer/Control3/ScrollContainer/MissionPopupContainer" unique_id=1105889443 instance=ExtResource("4_i1u8f")]
 layout_mode = 2
 
-[node name="AnimationPlayer_Save" type="AnimationPlayer" parent="." unique_id=721368326]
-libraries/ = SubResource("AnimationLibrary_uoll7")
+[node name="AnimationPlayer_Save" type="AnimationPlayer" parent="." unique_id=486973614]
+libraries/ = SubResource("AnimationLibrary_tm0hg")
 autoplay = &"a_save_file_status"
 
-[node name="AnimationPlayer_SaveInfo" type="AnimationPlayer" parent="." unique_id=274327588]
-libraries/ = SubResource("AnimationLibrary_uoll7")
+[node name="AnimationPlayer_SaveInfo" type="AnimationPlayer" parent="." unique_id=1231839155]
+libraries/ = SubResource("AnimationLibrary_tm0hg")
 
-[node name="AnimationPlayer_Status" type="AnimationPlayer" parent="." unique_id=647901276]
-libraries/ = SubResource("AnimationLibrary_uoll7")
+[node name="AnimationPlayer_Status" type="AnimationPlayer" parent="." unique_id=1575025165]
+libraries/ = SubResource("AnimationLibrary_tm0hg")
 
-[node name="FileDialog" type="FileDialog" parent="." unique_id=273474148]
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1506138234]
 oversampling_override = 1.0
 title = "Open a File"
 initial_position = 1
@@ -647,15 +627,3 @@ access = 2
 filters = PackedStringArray("*.sav")
 use_native_dialog = true
 folder_creation_enabled = false
-
-[node name="DirectoryWatcher" type="Node" parent="." unique_id=1976116838]
-script = ExtResource("6_0cxli")
-metadata/_custom_type_script = "uid://kmhyelk6gnxn"
-
-[node name="SaveFileReadTimer" type="Timer" parent="." unique_id=1137465776]
-wait_time = 2.0
-one_shot = true
-
-[node name="StatusRefreshTimer" type="Timer" parent="." unique_id=677951349]
-wait_time = 10.0
-autostart = true

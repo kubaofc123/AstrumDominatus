@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://2r3dy2xfu76h"
-path="res://.godot/imported/Courier Prime Sans Bold Italic.ttf-b60dc72abc363a1352aba5e2feb00197.fontdata"
+uid="uid://u2uq5rkgndv4"
+path="res://.godot/imported/Courier Prime Sans Italic.ttf-b15b4689be2ed64fa09af0900608d133.fontdata"
 
 [deps]
 
-source_file="res://fonts/courier_prime_sans/Courier Prime Sans Bold Italic.ttf"
-dest_files=["res://.godot/imported/Courier Prime Sans Bold Italic.ttf-b60dc72abc363a1352aba5e2feb00197.fontdata"]
+source_file="res://game/fonts/courier_prime_sans/Courier Prime Sans Italic.ttf"
+dest_files=["res://.godot/imported/Courier Prime Sans Italic.ttf-b15b4689be2ed64fa09af0900608d133.fontdata"]
 
 [params]
 

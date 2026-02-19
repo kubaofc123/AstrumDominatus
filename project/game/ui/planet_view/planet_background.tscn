@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bprb2badxtq6"]
+
+[ext_resource type="Script" uid="uid://c7aiqsoqii0n2" path="res://game/ui/planet_view/planet_background.gd" id="1_labiy"]
+
+[node name="PlanetBackground" type="Control" unique_id=440874714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_labiy")
+
+[node name="ColorBG" type="ColorRect" parent="." unique_id=295230170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="TextureRect_Planet" type="TextureRect" parent="." unique_id=1997909137]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+metadata/_edit_lock_ = true

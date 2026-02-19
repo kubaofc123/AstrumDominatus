@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://daa2evuwcrapc"]
+
+[ext_resource type="Script" uid="uid://baogm6fby0ym2" path="res://game/view_modes/planet_view.gd" id="1_sijjf"]
+[ext_resource type="PackedScene" uid="uid://bprb2badxtq6" path="res://game/ui/planet_view/planet_background.tscn" id="2_175ry"]
+[ext_resource type="PackedScene" uid="uid://ddf5ip4jyy82b" path="res://game/ui/planet_view/planet_gui.tscn" id="3_nhh21"]
+
+[node name="PlanetView" type="Node" unique_id=696347637]
+script = ExtResource("1_sijjf")
+
+[node name="PlanetBackground" parent="." unique_id=440874714 instance=ExtResource("2_175ry")]
+
+[node name="PlanetGui" parent="." unique_id=1959532589 instance=ExtResource("3_nhh21")]

@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://s5cki55srkr5"
-path="res://.godot/imported/Courier Prime Sans Bold.ttf-0b933850e3aec71a11e4713d4b580f29.fontdata"
+uid="uid://b225l3mcijyi3"
+path="res://.godot/imported/FelinaT26 Gothic Regular.otf-5324bf7b93b07b48215fa1ed12239a30.fontdata"
 
 [deps]
 
-source_file="res://fonts/courier_prime_sans/Courier Prime Sans Bold.ttf"
-dest_files=["res://.godot/imported/Courier Prime Sans Bold.ttf-0b933850e3aec71a11e4713d4b580f29.fontdata"]
+source_file="res://game/fonts/felina_gothic/FelinaT26 Gothic Regular.otf"
+dest_files=["res://.godot/imported/FelinaT26 Gothic Regular.otf-5324bf7b93b07b48215fa1ed12239a30.fontdata"]
 
 [params]
 
@@ -30,7 +30,13 @@ Fallbacks=null
 fallbacks=[]
 Compress=null
 compress=true
-preload=[]
+preload=[{
+"chars": [],
+"glyphs": [],
+"name": "New Configuration",
+"size": Vector2i(16, 0),
+&"variation_embolden": 0.0
+}]
 language_support={}
 script_support={}
 opentype_features={}

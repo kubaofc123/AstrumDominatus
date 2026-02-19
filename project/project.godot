@@ -48,12 +48,12 @@ window/stretch/aspect="expand"
 
 folder_colors={
 "res://editor/": "red",
-"res://ui/": "green"
+"res://game/ui/": "green"
 }
 
 [network]
 
-limits/tcp/connect_timeout_seconds=10
+limits/tcp/connect_timeout_seconds=6
 
 [rendering]
 
